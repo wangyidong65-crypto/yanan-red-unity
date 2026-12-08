@@ -1105,6 +1105,8 @@ function startBGM() {
     bgmPlaying = true;
     btn.classList.add('playing');
     btn.textContent = '♪ 雅乐：开';
+    const hint = document.getElementById('audio-unlock-hint');
+    if (hint) hint.classList.add('hidden');
     return true;
   }).catch(() => false);
 }

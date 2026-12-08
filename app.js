@@ -267,6 +267,9 @@ const eras = [
 const stepsContainer = document.getElementById('scrolly-steps');
 stepsContainer.innerHTML = eras.map((era, idx) => `
   <article class="era-step ${idx === 0 ? 'is-active' : ''}" data-idx="${idx}">
+    <div class="era-mobile-photo">
+      <img src="./assets/era-${idx + 1}-archival.jpg" alt="${era.title}" />
+    </div>
     <span class="era-badge">${era.badge}</span>
     <h3 class="era-title">${era.title}</h3>
     <p class="era-body">${era.body}</p>
@@ -622,7 +625,6 @@ function triggerPulse() {
 
 const nodesLayer = document.getElementById('region-nodes-layer');
 const medallionCore = document.getElementById('medallion-core');
-const mobileRibbon = document.getElementById('mobile-region-ribbon');
 
 function selectRegion(regId) {
   activeRegion = String(regId);
@@ -634,30 +636,12 @@ function selectRegion(regId) {
     btn.classList.toggle('active', activeRegion !== 'all' && id === activeRegion);
     btn.classList.toggle('dimmed', activeRegion !== 'all' && id !== activeRegion);
   });
-  if (mobileRibbon) {
-    mobileRibbon.querySelectorAll('.mobile-ribbon-item').forEach(btn => {
-      const targetId = activeRegion === 'all' ? '0' : activeRegion;
-      btn.classList.toggle('active', btn.dataset.id === targetId);
-    });
-  }
   if (activeRegion !== 'all') {
     const reg = regions[Number(activeRegion)];
     if (reg) renderRegionDetail(reg);
   } else {
     renderRegionDetail(regions[0]);
   }
-}
-
-if (mobileRibbon) {
-  mobileRibbon.innerHTML = regions.map((reg, i) => `
-    <button class="mobile-ribbon-item ${i === 0 ? 'active' : ''}" data-id="${reg.id}">
-      <img src="./assets/region-${reg.id}.jpg" alt="${reg.name}" />
-      <span>${reg.name}</span>
-    </button>
-  `).join('');
-  mobileRibbon.querySelectorAll('.mobile-ribbon-item').forEach(btn => {
-    btn.addEventListener('click', () => selectRegion(btn.dataset.id));
-  });
 }
 
 // Build 7 Circular Photo Medallions
@@ -686,6 +670,9 @@ document.querySelectorAll('.region-node-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     selectRegion(reg.id);
     triggerPulse();
+    if (window.innerWidth <= 760) {
+      openCaseModal(reg);
+    }
   });
 });
 

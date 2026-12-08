@@ -622,6 +622,7 @@ function triggerPulse() {
 
 const nodesLayer = document.getElementById('region-nodes-layer');
 const medallionCore = document.getElementById('medallion-core');
+const mobileRibbon = document.getElementById('mobile-region-ribbon');
 
 function selectRegion(regId) {
   activeRegion = String(regId);
@@ -633,12 +634,30 @@ function selectRegion(regId) {
     btn.classList.toggle('active', activeRegion !== 'all' && id === activeRegion);
     btn.classList.toggle('dimmed', activeRegion !== 'all' && id !== activeRegion);
   });
+  if (mobileRibbon) {
+    mobileRibbon.querySelectorAll('.mobile-ribbon-item').forEach(btn => {
+      const targetId = activeRegion === 'all' ? '0' : activeRegion;
+      btn.classList.toggle('active', btn.dataset.id === targetId);
+    });
+  }
   if (activeRegion !== 'all') {
     const reg = regions[Number(activeRegion)];
     if (reg) renderRegionDetail(reg);
   } else {
     renderRegionDetail(regions[0]);
   }
+}
+
+if (mobileRibbon) {
+  mobileRibbon.innerHTML = regions.map((reg, i) => `
+    <button class="mobile-ribbon-item ${i === 0 ? 'active' : ''}" data-id="${reg.id}">
+      <img src="./assets/region-${reg.id}.jpg" alt="${reg.name}" />
+      <span>${reg.name}</span>
+    </button>
+  `).join('');
+  mobileRibbon.querySelectorAll('.mobile-ribbon-item').forEach(btn => {
+    btn.addEventListener('click', () => selectRegion(btn.dataset.id));
+  });
 }
 
 // Build 7 Circular Photo Medallions

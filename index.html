@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一脉延安红 · 千籽同心圆 | 数字交互时空长卷</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress-bar" id="scroll-progress"></div>
+
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <span class="nav-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 42" width="44" height="29" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bitGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF5D6"/>
+              <stop offset="55%" stop-color="#E8C984"/>
+              <stop offset="100%" stop-color="#B88635"/>
+            </linearGradient>
+          </defs>
+          <!-- Top spires & center flagpole -->
+          <g stroke="url(#bitGold)" stroke-width="1.2" stroke-linecap="round">
+            <line x1="23" y1="5" x2="23" y2="8.5"/>
+            <line x1="27.5" y1="5" x2="27.5" y2="8.5"/>
+            <line x1="32" y1="2.5" x2="32" y2="8.5"/>
+            <line x1="36.5" y1="5" x2="36.5" y2="8.5"/>
+            <line x1="41" y1="5" x2="41" y2="8.5"/>
+          </g>
+          <polygon points="32,2.5 35.5,3.8 32,5.2" fill="#E24A42"/>
+          <!-- Upper tier -->
+          <line x1="20.5" y1="8.8" x2="43.5" y2="8.8" stroke="url(#bitGold)" stroke-width="1.4"/>
+          <rect x="22" y="9.2" width="20" height="5.5" fill="rgba(232,201,132,0.14)" stroke="url(#bitGold)" stroke-width="1"/>
+          <!-- Middle central pavilion & flanking towers -->
+          <line x1="17.5" y1="15" x2="46.5" y2="15" stroke="url(#bitGold)" stroke-width="1.5"/>
+          <rect x="19" y="15.4" width="26" height="19" fill="rgba(232,201,132,0.12)" stroke="url(#bitGold)" stroke-width="1.1"/>
+          <line x1="23.5" y1="15.4" x2="23.5" y2="34.4" stroke="url(#bitGold)" stroke-width="1"/>
+          <line x1="40.5" y1="15.4" x2="40.5" y2="34.4" stroke="url(#bitGold)" stroke-width="1"/>
+          <!-- Left & right wings -->
+          <line x1="3.5" y1="19.5" x2="19" y2="19.5" stroke="url(#bitGold)" stroke-width="1.3"/>
+          <rect x="5" y="19.8" width="14" height="14.6" fill="rgba(232,201,132,0.08)" stroke="url(#bitGold)" stroke-width="1"/>
+          <line x1="45" y1="19.5" x2="60.5" y2="19.5" stroke="url(#bitGold)" stroke-width="1.3"/>
+          <rect x="45" y="19.8" width="14" height="14.6" fill="rgba(232,201,132,0.08)" stroke="url(#bitGold)" stroke-width="1"/>
+          <!-- Subtle window grid -->
+          <g fill="url(#bitGold)" opacity="0.82">
+            <rect x="26" y="18" width="2" height="3"/><rect x="31" y="18" width="2" height="3"/><rect x="36" y="18" width="2" height="3"/>
+            <rect x="26" y="23.5" width="2" height="3"/><rect x="31" y="23.5" width="2" height="3"/><rect x="36" y="23.5" width="2" height="3"/>
+            <rect x="8" y="22" width="1.8" height="2.6"/><rect x="12" y="22" width="1.8" height="2.6"/><rect x="15.5" y="22" width="1.8" height="2.6"/>
+            <rect x="47" y="22" width="1.8" height="2.6"/><rect x="50.5" y="22" width="1.8" height="2.6"/><rect x="54.5" y="22" width="1.8" height="2.6"/>
+            <rect x="8" y="27.5" width="1.8" height="2.6"/><rect x="12" y="27.5" width="1.8" height="2.6"/><rect x="15.5" y="27.5" width="1.8" height="2.6"/>
+            <rect x="47" y="27.5" width="1.8" height="2.6"/><rect x="50.5" y="27.5" width="1.8" height="2.6"/><rect x="54.5" y="27.5" width="1.8" height="2.6"/>
+          </g>
+          <!-- Front trapezoidal BIT gate stone -->
+          <polygon points="16.5,33 47.5,33 49.5,39 14.5,39" fill="#8C1B18" stroke="url(#bitGold)" stroke-width="1.1"/>
+          <line x1="21" y1="36" x2="43" y2="36" stroke="#FFF5D6" stroke-width="1.1" stroke-dasharray="1.8 1.4" opacity="0.9"/>
+        </svg>
+      </span>
+      <span>一脉延安红 · 千籽同心圆</span>
+    </div>
+    <div class="nav-links">
+      <a href="#hero">序章</a>
+      <a href="#timeline">延安脉络</a>
+      <a href="#constellation">同心图谱</a>
+      <a href="#bento">精神图鉴</a>
+      <a href="#creator">共绘同心卡</a>
+      <button class="btn-bgm" id="btn-bgm" onclick="toggleBGM()">♪ 雅乐：关</button>
+      <button class="btn-ai-info" onclick="toggleModal(true)">作品与 AI 创作说明</button>
+    </div>
+  </nav>
+
+  <!-- Right Floating Chapter Dots -->
+  <aside class="chapter-dots" id="chapter-dots">
+    <div class="chapter-dot active" data-target="hero" data-label="序章 · 延安星火"></div>
+    <div class="chapter-dot" data-target="timeline" data-label="01 · 延安脉络"></div>
+    <div class="chapter-dot" data-target="constellation" data-label="02 · 千籽同心圆"></div>
+    <div class="chapter-dot" data-target="bento" data-label="03 · 精神图鉴"></div>
+    <div class="chapter-dot" data-target="creator" data-label="04 · 共绘同心卡"></div>
+  </aside>
+
+  <!-- Pinned Hero -->
+  <section id="hero" class="hero-pin-wrapper">
+    <div class="hero-sticky">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-vignette"></div>
+      <canvas id="hero-sparks"></canvas>
+
+      <div class="hero-content" id="hero-content">
+        <div class="hero-kicker">铸牢中华民族共同体意识 · 数字交互时空长卷</div>
+        <h1 class="hero-title">
+          <span>一脉延安红</span><span class="hero-sep"> · </span><span>千籽同心圆</span>
+        </h1>
+        <p class="hero-subtitle">
+          从1940年延安杜甫川的窑洞灯火，到新时代各民族学子在京华校园的携手同行。
+          请轻轻向下滑动，亲历“延安根、军工魂”与中华民族共同体的百年交响。
+        </p>
+      </div>
+
+      <div class="scroll-cue" id="scroll-cue">
+        <span>向下滑动 · 开启时空长卷</span>
+        <div class="scroll-cue-drop"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transition Bridge -->
+  <div class="chapter-bridge">
+    <div class="bridge-pill reveal">跨越八十余载的精神接力</div>
+    <p class="bridge-quote reveal">
+      “延安自然科学院的灯光照亮过边区的夜，<br/>
+      也正照亮五十六个民族青年携手向前的路。”
+    </p>
+  </div>
+
+  <!-- Chapter 1: Sticky Scrollytelling -->
+  <section id="timeline" class="scrolly-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">CHAPTER 01 · 历史回响</div>
+        <h2 class="section-title">一脉延安红：从杜甫川到中关村</h2>
+        <p class="section-desc">向下滚动或点击右侧章节卡片，左侧数字展台将随历史坐标实时演进。</p>
+      </div>
+
+      <div class="scrolly-grid">
+        <div class="scrolly-sticky-stage" id="scrolly-stage">
+          <div class="stage-year-watermark" id="stage-year">1940</div>
+          <div class="stage-photo-frame" id="stage-photo-frame">
+            <div class="stage-photo-layer" id="stage-photo-layer">
+              <img id="stage-img-archival" src="./assets/era-1-archival.jpg" alt="历史档案照片" />
+              <img id="stage-img-nobel" class="stage-photo-nobel" src="./assets/era-1-nobel.png" alt="金线版画艺术表达" />
+            </div>
+          </div>
+          <div class="stage-blend-bar" id="stage-blend-bar">
+            <span>真实影像</span>
+            <input type="range" id="nobel-slider" min="0" max="100" value="0" title="拖动对比真实影像与诺贝尔风金线版画" />
+            <span>金线版画</span>
+          </div>
+          <div class="stage-caption">
+            <div class="stage-caption-kicker" id="stage-kicker">延安自然科学院 · 杜甫川</div>
+            <div class="stage-caption-title" id="stage-title">窑洞灯火中的第一所红色理工科大学</div>
+          </div>
+        </div>
+
+        <div class="scrolly-steps" id="scrolly-steps"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dynamic-bridge bridge-paper-to-dark" data-bridge>
+    <div class="bridge-inner">
+      <div class="bridge-line"></div>
+      <span class="bridge-tag">从历史纵深 · 汇聚今日山河</span>
+      <p class="bridge-text">八十余载红色血脉奔流不息，终在五湖四海的青年心中凝成同心之圆</p>
+    </div>
+  </div>
+
+  <!-- Chapter 2: Luminous Constellation -->
+  <section id="constellation" class="constellation-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">CHAPTER 02 · 山河同心</div>
+        <h2 class="section-title">千籽同心圆：五湖四海汇聚延安红脉</h2>
+        <p class="section-desc">每一颗“石榴籽”代表一片热土与民族团结故事，沿金色丝路汇聚“延安红·同心核”。点击或悬停任意地域节点查看详情。</p>
+      </div>
+
+      <div class="constellation-grid">
+        <div class="canvas-stage reveal" id="constellation-stage">
+          <div class="stage-astrolabe-bg"></div>
+          <canvas id="unity-canvas"></canvas>
+          <div class="medallion-core" id="medallion-core">
+            <img src="./assets/core-yanan-bit.png" alt="延安红脉核心" />
+            <div class="medallion-core-label">延安红脉</div>
+          </div>
+          <div class="region-nodes-layer" id="region-nodes-layer"></div>
+        </div>
+
+        <div class="constellation-panel reveal">
+          <div class="ring-tabs" id="region-tabs">
+            <button class="ring-tab active" data-region="all">全景汇聚</button>
+            <button class="ring-tab" data-region="0">延安旧址</button>
+            <button class="ring-tab" data-region="1">铸牢宣讲</button>
+            <button class="ring-tab" data-region="2">石榴花开</button>
+            <button class="ring-tab" data-region="4">温暖乡村</button>
+            <button class="ring-tab" data-region="6">研支接力</button>
+          </div>
+
+          <div class="halo-legend">
+            <span>✦ 7 大地域聚落 · 丝路金线直连</span>
+            <span>● 中央核心：延安红 · 石榴同心</span>
+          </div>
+
+          <div class="seed-detail-box" id="seed-detail">
+            <div class="region-proof-wrap">
+              <img src="./assets/region-0.jpg" alt="延安圣地实景" />
+              <span class="region-proof-tag">实景印证 · 陕北延安宝塔山</span>
+            </div>
+            <h4>千籽同心 · 延安寻根与边疆同行</h4>
+            <p>北京理工大学常态化开展“延安寻根”计划与“铸牢中华民族共同体意识宣传月”，研究生支教团自2004年起接力赴西部支教，各民族青年像石榴籽一样汇聚延安红脉。</p>
+          </div>
+
+          <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="openCurrentRegionDetail()">
+            ✦ 了解详情 · 查看案例档案与原文链接
+          </button>
+        </div>
+      </div>
+
+      <!-- Flowing Case Marquee Wall -->
+      <div class="case-marquee-wrap reveal" id="case-marquee-wrap">
+        <div class="marquee-header">
+          <span class="marquee-kicker">了解更多 · 全量实践档案</span>
+          <p>点击流动墙中的任意案例，查看详细纪实与官方原始报道链接（悬停可暂停浏览）</p>
+        </div>
+        <div class="marquee-row">
+          <div class="marquee-track track-forward" id="marquee-track-1"></div>
+        </div>
+        <div class="marquee-row">
+          <div class="marquee-track track-reverse" id="marquee-track-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dynamic-bridge bridge-dark-to-bento" data-bridge>
+    <div class="bridge-inner">
+      <div class="bridge-line"></div>
+      <span class="bridge-tag">从山河星轨 · 落笔当代青春</span>
+      <p class="bridge-text">每一束汇入延安红脉的微光，都在实验室与边疆热土上绽放为真实行动</p>
+    </div>
+  </div>
+
+  <!-- Chapter 3: Bento Editorial Grid -->
+  <section id="bento" class="bento-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">CHAPTER 03 · 精神图鉴</div>
+        <h2 class="section-title">延安红与石榴情的当代注脚</h2>
+        <p class="section-desc">从史料深处走向青年日常，用真实数字、一线现场与纪实注脚呈现“一脉延安红，千籽同心圆”的鲜活生命力。</p>
+      </div>
+
+      <div class="bento-grid" id="bento-grid">
+        <div class="bento-card bento-span-7 reveal tilt-card bento-art" data-bento="0" style="--bento-bg: url('./assets/bento-malan.png')">
+          <div class="bento-kicker">科技报国 · 自力更生</div>
+          <h3>从“马兰草造纸”到今日大国重器</h3>
+          <p>1940年延安自然科学院师生在经济封锁中用马兰草试制出边区印钞纸、考察并建议开发南泥湾；今天，各民族青年科研骨干接过接力棒，在航天深空、新能源与信息前沿并肩攻关，把论文写在祖国大地上。</p>
+        </div>
+
+        <div class="bento-card bento-span-5 reveal tilt-card bento-stat-card" data-bento="1">
+          <div class="bento-kicker">研支接力 · 2004 → 2026</div>
+          <div class="bento-stat-big"><span class="count-num" data-target="385">385</span><span class="stat-unit">名</span></div>
+          <p>自2004年起，北理工研究生支教团累计派出385名志愿者奔赴山西、陕西、广西（第25届赴方山与富川瑶族自治县），在西部基层接力育人。</p>
+          <div class="bento-mini-tags">
+            <span>山西 · 陕西 · 广西</span>
+            <span>八十六载延安根脉</span>
+          </div>
+        </div>
+
+        <div class="bento-card bento-span-5 reveal tilt-card bento-gallery-card" data-bento="2">
+          <div class="bento-kicker">星火支教 · 11年坚守</div>
+          <div class="bento-stat-big"><span class="count-num" data-target="1200">1200</span><span class="stat-unit">+ 人次</span></div>
+          <p>190余名志愿者11年接力；以下为云南芒市、宁夏盐池、青海湟中、山西方山支教一线实景：</p>
+          <div class="bento-mini-gallery">
+            <figure><img src="./assets/bento-g1.jpg" alt="云南芒市" /><figcaption>云南芒市</figcaption></figure>
+            <figure><img src="./assets/bento-g2.jpg" alt="宁夏盐池" /><figcaption>宁夏盐池</figcaption></figure>
+            <figure><img src="./assets/bento-g3.jpg" alt="青海湟中" /><figcaption>青海湟中</figcaption></figure>
+            <figure><img src="./assets/bento-g4.jpg" alt="山西方山" /><figcaption>山西方山</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="bento-card bento-span-7 reveal tilt-card bento-art" data-bento="3" style="--bento-bg: url('./assets/bento-volunteer.png')">
+          <div class="bento-kicker">实践育人 · 青春微光</div>
+          <h3>把延安精神带到祖国最需要的地方</h3>
+          <p>寒暑假社会实践团跨越天山南北、雪域高原与黄土高坡，开展科普支教、红色宣讲与乡村振兴调研。每一次双向奔赴，都在青年心中深植铸牢中华民族共同体意识的种子。</p>
+        </div>
+      </div>
+
+      <!-- Dedicated Voice Echoes Section -->
+      <div class="voice-gallery reveal" id="voice-gallery">
+        <div class="voice-gallery-head">
+          <span class="voice-kicker">回响声廊 · 原话有声留存</span>
+          <p>摘自北理工官方报道与校史文献真实原话，点击即可播放（AI 神经网络语音朗读还原）</p>
+        </div>
+        <div class="voice-grid">
+          <button class="voice-card" data-src="./assets/voice-yanan.mp3">
+            <div class="voice-card-top">
+              <span class="voice-role">校史白描 · 延安作风</span>
+              <span class="voice-play-pill">▶ 点击聆听</span>
+            </div>
+            <p class="voice-quote">“单单记住名字还不够，还要经常深入到班级、宿舍和他们一起活动，了解他们的思想、学习、工作生活情况，帮助他们进步。”</p>
+          </button>
+
+          <button class="voice-card" data-src="./assets/voice-huangyuan.mp3">
+            <div class="voice-card-top">
+              <span class="voice-role">科研报国 · 黄元教授</span>
+              <span class="voice-play-pill">▶ 点击聆听</span>
+            </div>
+            <p class="voice-quote">“基础研究等不得，人才培养慢不得，国家的科技发展，需要我们一步一个脚印往前赶。”</p>
+          </button>
+
+          <button class="voice-card" data-src="./assets/voice-student.mp3">
+            <div class="voice-card-top">
+              <span class="voice-role">典籍观展 · 青年学子</span>
+              <span class="voice-play-pill">▶ 点击聆听</span>
+            </div>
+            <p class="voice-quote">“在典籍展上，我第一次亲眼看到藏文《大藏经》，那种跨越时空的文字力量，让我真切感受到了中华文化的博大与交融。”</p>
+          </button>
+
+          <button class="voice-card" data-src="./assets/voice-exhibit.mp3">
+            <div class="voice-card-top">
+              <span class="voice-role">宣传月特写 · 延安往事</span>
+              <span class="voice-play-pill">▶ 点击聆听</span>
+            </div>
+            <p class="voice-quote">“扫描展板旁的二维码，220多张老照片便娓娓‘诉说’往事，延安仿佛近在眼前。”</p>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dynamic-bridge bridge-bento-to-paper" data-bridge>
+    <div class="bridge-inner">
+      <div class="bridge-line"></div>
+      <span class="bridge-tag">从历史见证 · 邀你共绘同心</span>
+      <p class="bridge-text">把你的家乡印记与青春寄语，镌刻成一张属于新时代的延安红纪念签</p>
+    </div>
+  </div>
+
+  <!-- Chapter 4: Bespoke Card Workshop -->
+  <section id="creator" class="creator-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">CHAPTER 04 · 互动共创</div>
+        <h2 class="section-title">共绘同心卡：定制你的专属数字纪念签</h2>
+        <p class="section-desc">选择一种传统美学配色，输入署名与同心寄语，实时生成高定版数字纪念卡并保存分享。</p>
+      </div>
+
+      <div class="creator-grid">
+        <div class="creator-form reveal">
+          <div class="form-group">
+            <label>选择卡片美学主题</label>
+            <div class="theme-pills" id="theme-pills">
+              <div class="theme-pill active" data-theme="lacquer">朱砂描金</div>
+              <div class="theme-pill" data-theme="xuan">宣纸墨韵</div>
+              <div class="theme-pill" data-theme="emerald">松烟青绿</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-name">你的署名 / 昵称</label>
+            <input type="text" id="input-name" value="延安薪火传人" maxlength="14" placeholder="请输入姓名或昵称" />
+          </div>
+          <div class="form-group">
+            <label for="input-region">家乡 / 民族印记</label>
+            <select id="input-region">
+              <option value="延安圣地 · 红色起点">延安圣地 · 红色起点</option>
+              <option value="京华校园 · 强国逐梦">京华校园 · 强国逐梦</option>
+              <option value="天山南北 · 石榴花开">天山南北 · 石榴花开</option>
+              <option value="雪域高原 · 格桑同心">雪域高原 · 格桑同心</option>
+              <option value="草原牧歌 · 守望相助">草原牧歌 · 守望相助</option>
+              <option value="彩云之南 · 民族团结">彩云之南 · 民族团结</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="input-motto">同心寄语</label>
+            <select id="input-motto">
+              <option value="延安根脉永续，千籽同心向党">延安根脉永续，千籽同心向党</option>
+              <option value="以科技报国之志，铸民族团结之魂">以科技报国之志，铸民族团结之魂</option>
+              <option value="五十六族同携手，共筑中华同心圆">五十六族同携手，共筑中华同心圆</option>
+              <option value="自力更生薪火传，青春奋斗正当时">自力更生薪火传，青春奋斗正当时</option>
+            </select>
+          </div>
+          <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="downloadCard()">
+            ↓ 导出高清纪念卡 (.PNG)
+          </button>
+        </div>
+
+        <div class="card-preview-wrap reveal">
+          <canvas id="postcard-canvas" width="540" height="760"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    “一脉延安红 千籽同心圆”主题创意作品征集活动 · 数字交互参评作品
+  </footer>
+
+  <!-- Case Detail Modal -->
+  <div class="modal-backdrop" id="case-modal" onclick="if(event.target===this) toggleCaseModal(false)">
+    <div class="modal-card case-modal-card">
+      <button class="modal-close" onclick="toggleCaseModal(false)">×</button>
+      <span class="case-modal-badge" id="case-modal-badge">案例档案</span>
+      <h3 id="case-modal-title">案例标题</h3>
+      <div class="case-modal-img-wrap" id="case-modal-img-wrap">
+        <img id="case-modal-img" src="" alt="" />
+      </div>
+      <p class="case-modal-desc" id="case-modal-desc"></p>
+      <div class="case-modal-links" id="case-modal-links"></div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="ai-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="toggleModal(false)">×</button>
+      <h3>作品说明 & 《AI 创作说明》</h3>
+      <p style="font-size: 0.92rem; color: #554741;">
+        本作品拟参评<strong>“（五）其他形式——创意无边界（数字交互）”</strong>类别，采用“历史回响—山河同心—精神图鉴—数字共创”四维沉浸式数字长卷结构。
+      </p>
+      <ul>
+        <li><strong>技术栈与运行方式：</strong>纯原生 HTML5 / CSS3 / Canvas 2D 构建，零外部运行依赖，支持直接部署在线访问链接及离线打包运行。</li>
+        <li><strong>AI 辅助与人工环节占比：</strong>
+          <ul>
+            <li>AI 辅助部分（约 35%）：主视觉木刻描金插画生成、部分交互代码脚手架生成。</li>
+            <li>人工主导部分（约 65%）：公开校史与延安民族团结史料核实、滚动转场节奏编排、视觉配色与排版精调、全链路测试与演示录制。</li>
+          </ul>
+        </li>
+        <li><strong>内容合规性：</strong>所有史料均源于公开权威文献，不含任何涉密或敏感内容。</li>
+      </ul>
+    </div>
+  </div>
+
+  <audio id="bgm-audio" src="./assets/bgm.mp3" loop autoplay preload="auto"></audio>
+  <script src="./app.js"></script>
+</body>
+</html>

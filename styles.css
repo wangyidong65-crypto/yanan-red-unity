@@ -1846,80 +1846,92 @@ footer {
   .hero-sticky{background:linear-gradient(#ecc08b,#fbf3df 48%,#c08148 71%,#680f09 92%)}
 }
 
-/* 卷首色调微沉与题字比例排版 + 暖朱砂红 → 陶土暖棕 → 宣纸米白衔接 */
+/* 卷首 · 清雅去噪版（保留版本三暖漆素纸色调 + 去除多余线框 + 暖朱砂过渡） */
 .hero-pin-wrapper {
   background: #5a120c;
 }
 .hero-sticky {
-  background: linear-gradient(180deg, #c96f32 0%, #e8a85e 34%, #f4cf8e 66%, #c97236 100%);
+  background: linear-gradient(180deg, #ecc08b 0%, #fff0cf 35%, #fbf7ec 65%);
+}
+.hero-sticky:after {
+  display: none;
 }
 .hero-bg {
-  filter: brightness(0.99) contrast(1.09) saturate(1.24) sepia(0.10) blur(var(--hero-blur, 0px));
+  filter: blur(var(--hero-blur, 0px));
+  mix-blend-mode: normal;
 }
 .hero-vignette {
-  background: linear-gradient(180deg, transparent 70%, rgba(90, 18, 12, 0.94) 100%), radial-gradient(ellipse 23% 40% at 41.5% 36%, rgba(255, 236, 192, 0.72), transparent), linear-gradient(180deg, rgba(138, 28, 16, 0.42) 0%, rgba(196, 86, 30, 0.14) 24%, transparent 50%), linear-gradient(90deg, rgba(168, 56, 20, 0.22), transparent 28%, transparent 72%, rgba(168, 56, 20, 0.22));
+  background: linear-gradient(180deg, transparent 74%, rgba(90, 18, 12, 0.92) 100%), linear-gradient(180deg, rgba(172, 53, 29, 0.30) 0%, transparent 36%);
 }
 .hero-content {
   left: 41.5%;
   top: 35.5%;
-  gap: 1.8vw;
+  gap: 1.6vw;
 }
 .hero-content:before {
   top: 52%;
-  width: min(29vw, 48svh);
-  background: linear-gradient(180deg, rgba(224, 118, 42, 0.30), rgba(255, 224, 152, 0.42) 72%, transparent);
-  border: 1px solid rgba(176, 98, 34, 0.48);
+  width: min(30vw, 48svh);
+  background: radial-gradient(circle, rgba(255, 245, 218, 0.72) 0%, rgba(242, 202, 138, 0.22) 64%, transparent 72%);
+  border: none;
+  box-shadow: none;
+  mask-image: none;
 }
 .hero-title {
-  font-size: min(5.1vw, 6.9svh);
+  font-size: min(5.0vw, 6.8svh);
   line-height: 1.08;
-  letter-spacing: 0.045em;
-  color: #8a130b;
-  text-shadow: 0 1px 8px rgba(255, 241, 208, 0.92);
+  letter-spacing: 0.05em;
+  color: #891911;
+  text-shadow: 0 1px 7px rgba(255, 249, 223, 0.9);
 }
 .hero-title span:last-child {
-  translate: 0 0.30em;
-  color: #3d140a;
+  translate: 0 0.28em;
+  color: #3f1a10;
 }
 .hero-kicker {
-  font-size: min(1.0vw, 1.48svh);
-  padding: 0.55em 0.45em;
-  color: #684226;
+  border: 0;
+  padding: 0;
+  font-size: min(0.95vw, 1.42svh);
+  letter-spacing: 0.24em;
+  color: #7a5232;
 }
 .hero-content:after {
-  font-size: min(0.96vw, 1.44svh);
+  border: none;
+  outline: none;
+  padding: 0.52em 0.24em 0.42em;
+  font-size: min(0.92vw, 1.38svh);
   margin-bottom: 0.2em;
+  box-shadow: 0 2px 8px rgba(138, 25, 17, 0.22);
 }
 @media (min-aspect-ratio: 158/100) {
   .hero-sticky {
-    background: linear-gradient(180deg, #c96f32 0%, #eab26a 44%, #a84220 72%, #5a120c 93%);
+    background: linear-gradient(180deg, #ecc08b 0%, #fbf3df 48%, #c08148 71%, #5a120c 92%);
   }
 }
 @media (max-aspect-ratio: 1/1) {
   .hero-sticky {
-    background: linear-gradient(180deg, #c96f32 0%, #e5a35a 36%, #f6dfad 74%, #f4ddb0 100%);
+    background: linear-gradient(180deg, #ecc08b 0%, #fff0cf 35%, #fbf7ec 65%);
   }
   .hero-bg {
-    mix-blend-mode: multiply;
-    mask-image: linear-gradient(transparent 0%, #000 18%);
+    mix-blend-mode: normal;
+    mask-image: linear-gradient(transparent, #000 10%);
   }
   .hero-vignette {
-    background: linear-gradient(180deg, transparent 78%, rgba(90, 18, 12, 0.95) 100%), linear-gradient(180deg, rgba(138, 28, 16, 0.36) 0%, rgba(196, 86, 30, 0.14) 28%, transparent 52%), linear-gradient(90deg, rgba(168, 56, 20, 0.18), transparent 36%, transparent 64%, rgba(168, 56, 20, 0.18));
+    background: linear-gradient(180deg, transparent 80%, rgba(90, 18, 12, 0.94) 100%), linear-gradient(180deg, rgba(172, 53, 29, 0.26) 0%, transparent 40%);
   }
   .hero-content {
     left: 50%;
     top: 36.5%;
-    gap: 3.6vw;
+    gap: 3.4vw;
   }
   .hero-content:before {
-    width: min(80vw, 45svh);
+    width: min(78vw, 44svh);
   }
   .hero-title {
-    font-size: min(12.6vw, 6.9svh);
+    font-size: min(12.2vw, 6.8svh);
   }
   .hero-kicker,
   .hero-content:after {
-    font-size: min(3.0vw, 1.46svh);
+    font-size: min(2.9vw, 1.42svh);
   }
 }
 .chapter-bridge {

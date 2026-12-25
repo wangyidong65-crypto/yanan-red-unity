@@ -1845,3 +1845,26 @@ footer {
   .hero-bg{mask-image:linear-gradient(transparent,#000 9%),linear-gradient(90deg,transparent,#000 5% 95%,transparent);mask-composite:intersect}
   .hero-sticky{background:linear-gradient(#ecc08b,#fbf3df 48%,#c08148 71%,#680f09 92%)}
 }
+
+/* 卷首至第一章 · 暖朱砂红 → 陶土暖棕 → 宣纸米白自然衔接 */
+.hero-pin-wrapper {
+  background: #5a120c;
+}
+.hero-vignette {
+  background: linear-gradient(transparent 73%, #5a120ce8), radial-gradient(ellipse 19% 40% at 42% 38%, #fff5d5c9, transparent), linear-gradient(#ac351d6b, transparent 40%), linear-gradient(90deg, #c3652730, transparent 33%, transparent 65%, #c3652730);
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero-vignette {
+    background: linear-gradient(transparent 81%, #5a120cec), linear-gradient(#b02c144d, transparent 52%), linear-gradient(90deg, #c3652730, transparent 42%, transparent 60%, #c3652730);
+  }
+}
+.chapter-bridge {
+  background: linear-gradient(180deg, #5a120c 0%, #7d2318 28%, #b36b4a 64%, #e9dac5 86%, var(--bg-paper) 100%);
+}
+.chapter-bridge .bridge-pill {
+  color: #fde9be;
+}
+.chapter-bridge .bridge-quote {
+  color: #fffaf0;
+  text-shadow: 0 3px 18px rgba(74, 14, 10, 0.36);
+}

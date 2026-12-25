@@ -1851,7 +1851,7 @@ footer {
   background: #5a120c;
 }
 .hero-sticky {
-  background: linear-gradient(180deg, #ecc08b 0%, #fff0cf 35%, #fbf7ec 65%);
+  background: #fbf7ec;
 }
 .hero-sticky:after {
   display: none;
@@ -1861,7 +1861,7 @@ footer {
   mix-blend-mode: normal;
 }
 .hero-vignette {
-  background: linear-gradient(180deg, transparent 74%, rgba(90, 18, 12, 0.92) 100%), linear-gradient(180deg, rgba(172, 53, 29, 0.30) 0%, transparent 36%);
+  background: linear-gradient(180deg, transparent 88%, rgba(90, 18, 12, 0.72) 100%);
 }
 .hero-content {
   left: 41.5%;
@@ -1871,7 +1871,7 @@ footer {
 .hero-content:before {
   top: 52%;
   width: min(30vw, 48svh);
-  background: radial-gradient(circle, rgba(255, 245, 218, 0.72) 0%, rgba(242, 202, 138, 0.22) 64%, transparent 72%);
+  background: radial-gradient(circle, rgba(246, 224, 174, 0.42) 0%, rgba(246, 224, 174, 0.12) 60%, transparent 72%);
   border: none;
   box-shadow: none;
   mask-image: none;
@@ -1904,19 +1904,19 @@ footer {
 }
 @media (min-aspect-ratio: 158/100) {
   .hero-sticky {
-    background: linear-gradient(180deg, #ecc08b 0%, #fbf3df 48%, #c08148 71%, #5a120c 92%);
+    background: linear-gradient(180deg, #fbf7ec 0%, #fbf7ec 74%, #c67d54 90%, #5a120c 100%);
   }
 }
 @media (max-aspect-ratio: 1/1) {
   .hero-sticky {
-    background: linear-gradient(180deg, #ecc08b 0%, #fff0cf 35%, #fbf7ec 65%);
+    background: #fbf7ec;
   }
   .hero-bg {
     mix-blend-mode: normal;
     mask-image: linear-gradient(transparent, #000 10%);
   }
   .hero-vignette {
-    background: linear-gradient(180deg, transparent 80%, rgba(90, 18, 12, 0.94) 100%), linear-gradient(180deg, rgba(172, 53, 29, 0.26) 0%, transparent 40%);
+    background: linear-gradient(180deg, transparent 90%, rgba(90, 18, 12, 0.65) 100%);
   }
   .hero-content {
     left: 50%;

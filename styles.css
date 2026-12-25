@@ -1916,7 +1916,7 @@ footer {
     mask-image: linear-gradient(transparent, #000 10%);
   }
   .hero-vignette {
-    background: linear-gradient(180deg, transparent 78%, rgba(90, 18, 12, 0.78) 91%, #5a120c 98%, #5a120c 100%);
+    background: linear-gradient(180deg, transparent 78%, rgba(90, 18, 12, 0.78) 91%, #5a120c 98%, #5a120c 100%), linear-gradient(180deg, rgba(172, 53, 29, 0.22) 0%, transparent 28%), linear-gradient(90deg, rgba(168, 72, 32, 0.14) 0%, transparent 22%, transparent 78%, rgba(168, 72, 32, 0.14) 100%);
   }
   .hero-content {
     left: 50%;
@@ -1941,9 +1941,19 @@ footer {
   background: linear-gradient(180deg, #5a120c 0%, #7d2318 28%, #b36b4a 64%, #e9dac5 86%, var(--bg-paper) 100%);
 }
 .chapter-bridge .bridge-pill {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
   color: #fde9be;
 }
 .chapter-bridge .bridge-quote {
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  line-height: 1.55;
+  max-width: 720px;
   color: #fffaf0;
   text-shadow: 0 3px 18px rgba(74, 14, 10, 0.36);
+}
+@media (max-width: 920px) {
+  .chapter-bridge {
+    padding-top: 58px;
+  }
 }

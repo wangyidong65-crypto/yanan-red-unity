@@ -1846,16 +1846,73 @@ footer {
   .hero-sticky{background:linear-gradient(#ecc08b,#fbf3df 48%,#c08148 71%,#680f09 92%)}
 }
 
-/* 卷首至第一章 · 暖朱砂红 → 陶土暖棕 → 宣纸米白自然衔接 */
+/* 卷首色调微沉与题字比例排版 + 暖朱砂红 → 陶土暖棕 → 宣纸米白衔接 */
 .hero-pin-wrapper {
   background: #5a120c;
 }
+.hero-sticky {
+  background: linear-gradient(180deg, #d79c66 0%, #ecd2a6 38%, #efe2c8 68%, #d6b692 100%);
+}
+.hero-bg {
+  filter: brightness(0.91) contrast(1.04) saturate(1.06) blur(var(--hero-blur, 0px));
+}
 .hero-vignette {
-  background: linear-gradient(transparent 73%, #5a120ce8), radial-gradient(ellipse 19% 40% at 42% 38%, #fff5d5c9, transparent), linear-gradient(#ac351d6b, transparent 40%), linear-gradient(90deg, #c3652730, transparent 33%, transparent 65%, #c3652730);
+  background: linear-gradient(transparent 70%, #5a120cf0), radial-gradient(ellipse 22% 40% at 41.5% 36%, #f8e5c0cc, transparent), linear-gradient(#7c1d135c, transparent 44%), linear-gradient(90deg, #8f3b1830, transparent 30%, transparent 70%, #8f3b1830);
+}
+.hero-content {
+  left: 41.5%;
+  top: 35.5%;
+  gap: 1.8vw;
+}
+.hero-content:before {
+  top: 52%;
+  width: min(29vw, 48svh);
+  background: linear-gradient(#d4743647, #f3d79e66 72%, transparent);
+  border: 1px solid #a96d3070;
+}
+.hero-title {
+  font-size: min(5.1vw, 6.9svh);
+  line-height: 1.08;
+  letter-spacing: 0.045em;
+  color: #82150e;
+  text-shadow: 0 1px 8px #f9ebd0;
+}
+.hero-title span:last-child {
+  translate: 0 0.30em;
+  color: #3a170e;
+}
+.hero-kicker {
+  font-size: min(1.0vw, 1.48svh);
+  padding: 0.55em 0.45em;
+  color: #684226;
+}
+.hero-content:after {
+  font-size: min(0.96vw, 1.44svh);
+  margin-bottom: 0.2em;
+}
+@media (min-aspect-ratio: 158/100) {
+  .hero-sticky {
+    background: linear-gradient(#d79c66, #edd4ad 46%, #aa6839 72%, #5a120c 93%);
+  }
 }
 @media (max-aspect-ratio: 1/1) {
   .hero-vignette {
-    background: linear-gradient(transparent 81%, #5a120cec), linear-gradient(#b02c144d, transparent 52%), linear-gradient(90deg, #c3652730, transparent 42%, transparent 60%, #c3652730);
+    background: linear-gradient(transparent 78%, #5a120cf2), linear-gradient(#7c1d1352, transparent 48%), linear-gradient(90deg, #8f3b182a, transparent 38%, transparent 62%, #8f3b182a);
+  }
+  .hero-content {
+    left: 50%;
+    top: 36.5%;
+    gap: 3.6vw;
+  }
+  .hero-content:before {
+    width: min(80vw, 45svh);
+  }
+  .hero-title {
+    font-size: min(12.6vw, 6.9svh);
+  }
+  .hero-kicker,
+  .hero-content:after {
+    font-size: min(3.0vw, 1.46svh);
   }
 }
 .chapter-bridge {

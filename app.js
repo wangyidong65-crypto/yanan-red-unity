@@ -22,7 +22,6 @@ function onScrollFrame() {
     document.documentElement.style.setProperty('--hero-ty', `${(-p * 65).toFixed(1)}px`);
     document.documentElement.style.setProperty('--hero-text-scale', (1 - p * 0.08).toFixed(3));
     document.documentElement.style.setProperty('--hero-opacity', Math.max(0, 1 - p * 1.45).toFixed(3));
-    document.documentElement.style.setProperty('--hero-bg-fade', Math.max(0, 1 - p * 1.15).toFixed(3));
   }
 
   // Active chapter dot

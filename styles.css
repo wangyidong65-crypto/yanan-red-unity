@@ -227,18 +227,16 @@ body::after {
   background-image: url("./assets/hero-yanan-pomegranate.jpg");
   background-size: cover;
   background-position: center;
-  opacity: 0.34;
+  opacity: 0.52;
   transform: scale(var(--hero-scale, 1.04));
-  filter: brightness(0.76) saturate(1.05) contrast(1.12) sepia(0.08) blur(var(--hero-blur, 0px));
+  filter: saturate(1.08) contrast(1.05) blur(var(--hero-blur, 0px));
   will-change: transform, opacity, filter;
 }
 
 .hero-vignette {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(19, 10, 9, 0.45) 0%, rgba(19, 10, 9, 0.22) 45%, rgba(19, 10, 9, 0.96) 100%),
-    radial-gradient(circle at 50% 45%, rgba(36, 13, 11, 0.42) 0%, rgba(19, 10, 9, 0.94) 80%);
+  background: radial-gradient(circle at 50% 45%, rgba(19, 10, 9, 0.28) 0%, rgba(19, 10, 9, 0.92) 82%);
 }
 
 #hero-sparks {
@@ -1846,62 +1844,4 @@ footer {
 @media(min-aspect-ratio: 158/100){
   .hero-bg{mask-image:linear-gradient(transparent,#000 9%),linear-gradient(90deg,transparent,#000 5% 95%,transparent);mask-composite:intersect}
   .hero-sticky{background:linear-gradient(#ecc08b,#fbf3df 48%,#c08148 71%,#680f09 92%)}
-}
-
-/* 统一首屏为深朱漆描金基调并消除底部硬切线 */
-.hero-sticky {
-  background: radial-gradient(circle at 50% 42%, #2b100d 0%, #130a09 78%);
-}
-.hero-bg {
-  opacity: calc(0.9 * var(--hero-bg-fade, 1));
-  filter: brightness(0.92) contrast(1.06) saturate(1.06) blur(var(--hero-blur, 0px));
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 76%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 76%, transparent 100%);
-}
-.hero-vignette {
-  background:
-    linear-gradient(to bottom, rgba(19, 10, 9, 0.32) 0%, transparent 18%, transparent 62%, #130a09 100%),
-    radial-gradient(ellipse 30% 42% at 42% 40%, rgba(19, 10, 9, 0.34) 0%, transparent 72%);
-}
-.hero-sticky:after {
-  opacity: var(--hero-opacity, 1);
-  border-color: rgba(202, 144, 72, 0.32);
-  outline-color: rgba(242, 195, 115, 0.22);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-}
-.hero-content:before {
-  background: radial-gradient(circle, rgba(201, 154, 73, 0.14) 0%, transparent 72%);
-  border-color: rgba(232, 201, 132, 0.3);
-  box-shadow: none;
-}
-.hero-title {
-  color: #f5dc9c;
-  -webkit-text-fill-color: #f5dc9c;
-  text-shadow: 0 3px 18px rgba(10, 4, 3, 0.88);
-}
-.hero-title span:last-child {
-  color: #fff6e2;
-  -webkit-text-fill-color: #fff6e2;
-}
-.hero-kicker {
-  color: #e6c47e;
-  border-inline-color: rgba(232, 201, 132, 0.48);
-}
-.chapter-bridge {
-  margin-top: -2px;
-}
-@media (max-aspect-ratio: 1/1) {
-  .hero-vignette {
-    background:
-      linear-gradient(to bottom, rgba(19, 10, 9, 0.32) 0%, transparent 18%, transparent 66%, #130a09 100%),
-      radial-gradient(ellipse 42% 38% at 50% 38%, rgba(19, 10, 9, 0.32) 0%, transparent 72%);
-  }
-}
-@media (min-aspect-ratio: 158/100) {
-  .hero-bg {
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 76%, transparent 100%), linear-gradient(90deg, transparent, #000 5% 95%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 76%, transparent 100%), linear-gradient(90deg, transparent, #000 5% 95%, transparent);
-    mask-composite: intersect;
-  }
 }

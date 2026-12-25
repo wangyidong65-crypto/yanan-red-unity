@@ -1851,13 +1851,13 @@ footer {
   background: #5a120c;
 }
 .hero-sticky {
-  background: linear-gradient(180deg, #d79c66 0%, #ecd2a6 38%, #efe2c8 68%, #d6b692 100%);
+  background: linear-gradient(180deg, #c96f32 0%, #e8a85e 34%, #f4cf8e 66%, #c97236 100%);
 }
 .hero-bg {
-  filter: brightness(0.91) contrast(1.04) saturate(1.06) blur(var(--hero-blur, 0px));
+  filter: brightness(0.99) contrast(1.09) saturate(1.24) sepia(0.10) blur(var(--hero-blur, 0px));
 }
 .hero-vignette {
-  background: linear-gradient(transparent 70%, #5a120cf0), radial-gradient(ellipse 22% 40% at 41.5% 36%, #f8e5c0cc, transparent), linear-gradient(#7c1d135c, transparent 44%), linear-gradient(90deg, #8f3b1830, transparent 30%, transparent 70%, #8f3b1830);
+  background: linear-gradient(180deg, transparent 70%, rgba(90, 18, 12, 0.94) 100%), radial-gradient(ellipse 23% 40% at 41.5% 36%, rgba(255, 236, 192, 0.72), transparent), linear-gradient(180deg, rgba(138, 28, 16, 0.42) 0%, rgba(196, 86, 30, 0.14) 24%, transparent 50%), linear-gradient(90deg, rgba(168, 56, 20, 0.22), transparent 28%, transparent 72%, rgba(168, 56, 20, 0.22));
 }
 .hero-content {
   left: 41.5%;
@@ -1867,19 +1867,19 @@ footer {
 .hero-content:before {
   top: 52%;
   width: min(29vw, 48svh);
-  background: linear-gradient(#d4743647, #f3d79e66 72%, transparent);
-  border: 1px solid #a96d3070;
+  background: linear-gradient(180deg, rgba(224, 118, 42, 0.30), rgba(255, 224, 152, 0.42) 72%, transparent);
+  border: 1px solid rgba(176, 98, 34, 0.48);
 }
 .hero-title {
   font-size: min(5.1vw, 6.9svh);
   line-height: 1.08;
   letter-spacing: 0.045em;
-  color: #82150e;
-  text-shadow: 0 1px 8px #f9ebd0;
+  color: #8a130b;
+  text-shadow: 0 1px 8px rgba(255, 241, 208, 0.92);
 }
 .hero-title span:last-child {
   translate: 0 0.30em;
-  color: #3a170e;
+  color: #3d140a;
 }
 .hero-kicker {
   font-size: min(1.0vw, 1.48svh);
@@ -1892,12 +1892,19 @@ footer {
 }
 @media (min-aspect-ratio: 158/100) {
   .hero-sticky {
-    background: linear-gradient(#d79c66, #edd4ad 46%, #aa6839 72%, #5a120c 93%);
+    background: linear-gradient(180deg, #c96f32 0%, #eab26a 44%, #a84220 72%, #5a120c 93%);
   }
 }
 @media (max-aspect-ratio: 1/1) {
+  .hero-sticky {
+    background: linear-gradient(180deg, #c96f32 0%, #e5a35a 36%, #f6dfad 74%, #f4ddb0 100%);
+  }
+  .hero-bg {
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(transparent 0%, #000 18%);
+  }
   .hero-vignette {
-    background: linear-gradient(transparent 78%, #5a120cf2), linear-gradient(#7c1d1352, transparent 48%), linear-gradient(90deg, #8f3b182a, transparent 38%, transparent 62%, #8f3b182a);
+    background: linear-gradient(180deg, transparent 78%, rgba(90, 18, 12, 0.95) 100%), linear-gradient(180deg, rgba(138, 28, 16, 0.36) 0%, rgba(196, 86, 30, 0.14) 28%, transparent 52%), linear-gradient(90deg, rgba(168, 56, 20, 0.18), transparent 36%, transparent 64%, rgba(168, 56, 20, 0.18));
   }
   .hero-content {
     left: 50%;

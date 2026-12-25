@@ -1861,7 +1861,7 @@ footer {
   mix-blend-mode: normal;
 }
 .hero-vignette {
-  background: linear-gradient(180deg, transparent 74%, rgba(90, 18, 12, 0.92) 100%), linear-gradient(180deg, rgba(172, 53, 29, 0.30) 0%, transparent 36%);
+  background: linear-gradient(180deg, transparent 74%, rgba(90, 18, 12, 0.82) 90%, #5a120c 98%, #5a120c 100%), linear-gradient(180deg, rgba(172, 53, 29, 0.30) 0%, transparent 36%);
 }
 .hero-content {
   left: 41.5%;
@@ -1909,14 +1909,14 @@ footer {
 }
 @media (max-aspect-ratio: 1/1) {
   .hero-sticky {
-    background: linear-gradient(180deg, #f3d8b0 0%, #fbf7ec 16%, #fbf7ec 100%);
+    background: linear-gradient(180deg, #ecc08b 0%, #fce8c2 28%, #fbf7ec 58%, #fbf7ec 100%);
   }
   .hero-bg {
     mix-blend-mode: normal;
     mask-image: linear-gradient(transparent, #000 10%);
   }
   .hero-vignette {
-    background: linear-gradient(180deg, transparent 88%, rgba(90, 18, 12, 0.68) 100%);
+    background: linear-gradient(180deg, transparent 78%, rgba(90, 18, 12, 0.78) 91%, #5a120c 98%, #5a120c 100%);
   }
   .hero-content {
     left: 50%;
@@ -1924,8 +1924,8 @@ footer {
     gap: 3.4vw;
   }
   .hero-content:before {
-    width: min(78vw, 44svh);
-    background: radial-gradient(circle, rgba(246, 224, 174, 0.44) 0%, rgba(246, 224, 174, 0.12) 60%, transparent 72%);
+    width: min(80vw, 45svh);
+    background: radial-gradient(circle, rgba(255, 245, 218, 0.78) 0%, rgba(242, 202, 138, 0.26) 64%, transparent 74%);
   }
   .hero-title {
     font-size: min(12.2vw, 6.8svh);
@@ -1936,6 +1936,8 @@ footer {
   }
 }
 .chapter-bridge {
+  margin-top: -2px;
+  padding-top: 132px;
   background: linear-gradient(180deg, #5a120c 0%, #7d2318 28%, #b36b4a 64%, #e9dac5 86%, var(--bg-paper) 100%);
 }
 .chapter-bridge .bridge-pill {

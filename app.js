@@ -1055,22 +1055,41 @@ function toggleBGM() {
 }
 
 function tryAutoStartBGM() {
+  const unlockEvents = ['mousedown', 'pointerdown', 'touchstart', 'touchend', 'keydown', 'click'];
+  let unlockBound = false;
+  const removeUnlock = () => {
+    if (!unlockBound) return;
+    unlockBound = false;
+    unlockEvents.forEach(evt => {
+      window.removeEventListener(evt, unlock, true);
+    });
+  };
+  const unlock = (e) => {
+    if (e.target && e.target.closest && e.target.closest('#btn-bgm, .voice-card')) return;
+    if (bgmPlaying || userMutedBGM) return;
+    startBGM().then(started => {
+      if (started) removeUnlock();
+    });
+  };
+  const tryWeChatAutoPlay = () => {
+    if (bgmPlaying || userMutedBGM) return;
+    const play = () => startBGM().then(started => { if (started) removeUnlock(); });
+    if (window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === 'function') {
+      window.WeixinJSBridge.invoke('getNetworkType', {}, play);
+    } else {
+      play();
+    }
+  };
+
+  document.addEventListener('WeixinJSBridgeReady', tryWeChatAutoPlay, false);
+  if (window.WeixinJSBridge) tryWeChatAutoPlay();
+
   startBGM().then(ok => {
     if (ok) return;
     const btn = document.getElementById('btn-bgm');
     if (btn && !userMutedBGM) btn.textContent = '♪ 雅乐：待唤醒';
-    const unlock = (e) => {
-      if (e.target && e.target.closest && e.target.closest('#btn-bgm, .voice-card')) return;
-      if (bgmPlaying || userMutedBGM) return;
-      startBGM().then(started => {
-        if (started) {
-          ['mousedown', 'pointerdown', 'touchstart', 'keydown', 'click'].forEach(evt => {
-            window.removeEventListener(evt, unlock, true);
-          });
-        }
-      });
-    };
-    ['mousedown', 'pointerdown', 'touchstart', 'keydown', 'click'].forEach(evt => {
+    unlockBound = true;
+    unlockEvents.forEach(evt => {
       window.addEventListener(evt, unlock, { capture: true, passive: true });
     });
   });

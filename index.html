@@ -56,7 +56,7 @@
           <line x1="21" y1="36" x2="43" y2="36" stroke="#FFF5D6" stroke-width="1.1" stroke-dasharray="1.8 1.4" opacity="0.9"/>
         </svg>
       </span>
-      <span>一脉延安红 · 千籽同心圆</span>
+      <span class="nav-title"><span>一脉延安红</span><span class="nav-dot"> · </span><span>千籽同心圆</span></span>
     </div>
     <div class="nav-links">
       <a href="#hero">序章</a>
@@ -65,7 +65,7 @@
       <a href="#bento">精神图鉴</a>
       <a href="#creator">共绘同心卡</a>
       <button class="btn-bgm" id="btn-bgm" onclick="toggleBGM()">♪ 雅乐：关</button>
-      <button class="btn-ai-info" onclick="toggleModal(true)">作品与 AI 创作说明</button>
+      <button class="btn-ai-info" onclick="toggleModal(true)">创作说明</button>
     </div>
   </nav>
 
@@ -86,27 +86,21 @@
       <canvas id="hero-sparks"></canvas>
 
       <div class="hero-content" id="hero-content">
-        <div class="hero-kicker">铸牢中华民族共同体意识 · 数字交互时空长卷</div>
+        <div class="hero-kicker">铸牢中华民族共同体意识</div>
         <h1 class="hero-title">
           <span>一脉延安红</span><span class="hero-sep"> · </span><span>千籽同心圆</span>
         </h1>
-        <p class="hero-subtitle">
-          从1940年延安杜甫川的窑洞灯火，到新时代各民族学子在京华校园的携手同行。
-          请轻轻向下滑动，亲历“延安根、军工魂”与中华民族共同体的百年交响。
-        </p>
       </div>
-
-      <div class="scroll-cue" id="scroll-cue">
-        <span class="audio-unlock-hint" id="audio-unlock-hint">✦ 点击页面任意处开启背景雅乐</span>
-        <span>向下滑动 · 开启时空长卷</span>
+      <a class="scroll-cue" id="scroll-cue" href="#timeline">
+        <span>向下滑动 · 展开长卷</span>
         <div class="scroll-cue-drop"></div>
-      </div>
+      </a>
     </div>
   </section>
 
   <!-- Transition Bridge -->
   <div class="chapter-bridge">
-    <div class="bridge-pill reveal">跨越八十余载的精神接力</div>
+    <div class="bridge-pill reveal">从 1940 年的延安杜甫川，到今天的京华校园</div>
     <p class="bridge-quote reveal">
       “延安自然科学院的灯光照亮过边区的夜，<br/>
       也正照亮五十六个民族青年携手向前的路。”
@@ -310,7 +304,7 @@
               <span class="voice-role">宣传月特写 · 延安往事</span>
               <span class="voice-play-pill">▶ 点击聆听</span>
             </div>
-            <p class="voice-quote">“扫描展板旁的二维码，220多张老照片便娓娓‘诉说’往事，延安仿佛近在眼前。”</p>
+            <p class="voice-quote">“220多张老照片娓娓‘诉说’往事，延安仿佛近在眼前。”</p>
           </button>
         </div>
       </div>
@@ -331,7 +325,7 @@
       <div class="section-header reveal">
         <div class="section-tag">CHAPTER 04 · 互动共创</div>
         <h2 class="section-title">共绘同心卡：定制你的专属数字纪念签</h2>
-        <p class="section-desc">选择一种传统美学配色，输入署名与同心寄语，实时生成高定版数字纪念卡并保存分享。</p>
+        <p class="section-desc">选择一种传统美学配色，填写署名，选择家乡印记与寄语，预览并保存纪念卡。</p>
       </div>
 
       <div class="creator-grid">
@@ -339,9 +333,9 @@
           <div class="form-group">
             <label>选择卡片美学主题</label>
             <div class="theme-pills" id="theme-pills">
-              <div class="theme-pill active" data-theme="lacquer">朱砂描金</div>
-              <div class="theme-pill" data-theme="xuan">宣纸墨韵</div>
-              <div class="theme-pill" data-theme="emerald">松烟青绿</div>
+              <button type="button" class="theme-pill active" data-theme="lacquer">朱砂描金</button>
+              <button type="button" class="theme-pill" data-theme="xuan">宣纸墨韵</button>
+              <button type="button" class="theme-pill" data-theme="emerald">松烟青绿</button>
             </div>
           </div>
 
@@ -369,14 +363,15 @@
               <option value="自力更生薪火传，青春奋斗正当时">自力更生薪火传，青春奋斗正当时</option>
             </select>
           </div>
-          <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="downloadCard()">
+          </div>
+        <div class="card-preview-wrap reveal">
+          <canvas id="postcard-canvas" width="1080" height="1520"></canvas>
+          <button id="save-card" class="btn-primary" onclick="downloadCard()" disabled>
             ↓ 导出高清纪念卡 (.PNG)
           </button>
         </div>
 
-        <div class="card-preview-wrap reveal">
-          <canvas id="postcard-canvas" width="540" height="760"></canvas>
-        </div>
+
       </div>
     </div>
   </section>
@@ -421,6 +416,9 @@
   </div>
 
   <audio id="bgm-audio" src="./assets/bgm.mp3" loop autoplay preload="auto"></audio>
+  <script>
+    if (location.protocol === 'file:') document.write('<script src="./media.js"><\/script>');
+  </script>
   <script src="./app.js"></script>
 </body>
 </html>

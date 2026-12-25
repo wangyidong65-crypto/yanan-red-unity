@@ -1847,3 +1847,61 @@ footer {
   .hero-bg{mask-image:linear-gradient(transparent,#000 9%),linear-gradient(90deg,transparent,#000 5% 95%,transparent);mask-composite:intersect}
   .hero-sticky{background:linear-gradient(#ecc08b,#fbf3df 48%,#c08148 71%,#680f09 92%)}
 }
+
+/* 统一首屏为深朱漆描金基调并消除底部硬切线 */
+.hero-sticky {
+  background: radial-gradient(circle at 50% 42%, #2b100d 0%, #130a09 78%);
+}
+.hero-bg {
+  opacity: calc(0.5 * var(--hero-bg-fade, 1));
+  filter: brightness(0.68) contrast(1.12) saturate(1.06) blur(var(--hero-blur, 0px));
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 68%, transparent 100%);
+}
+.hero-vignette {
+  background:
+    linear-gradient(to bottom, rgba(19, 10, 9, 0.35) 0%, rgba(19, 10, 9, 0.14) 44%, #130a09 100%),
+    radial-gradient(ellipse 36% 48% at 42% 40%, rgba(19, 10, 9, 0.45) 0%, rgba(19, 10, 9, 0.88) 85%);
+}
+.hero-sticky:after {
+  opacity: var(--hero-opacity, 1);
+  border-color: rgba(202, 144, 72, 0.32);
+  outline-color: rgba(242, 195, 115, 0.22);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+.hero-content:before {
+  background: radial-gradient(circle, rgba(201, 154, 73, 0.14) 0%, transparent 72%);
+  border-color: rgba(232, 201, 132, 0.3);
+  box-shadow: none;
+}
+.hero-title {
+  color: #f5dc9c;
+  -webkit-text-fill-color: #f5dc9c;
+  text-shadow: 0 3px 18px rgba(10, 4, 3, 0.88);
+}
+.hero-title span:last-child {
+  color: #fff6e2;
+  -webkit-text-fill-color: #fff6e2;
+}
+.hero-kicker {
+  color: #e6c47e;
+  border-inline-color: rgba(232, 201, 132, 0.48);
+}
+.chapter-bridge {
+  margin-top: -2px;
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero-vignette {
+    background:
+      linear-gradient(to bottom, rgba(19, 10, 9, 0.35) 0%, rgba(19, 10, 9, 0.16) 46%, #130a09 100%),
+      radial-gradient(ellipse 48% 45% at 50% 38%, rgba(19, 10, 9, 0.42) 0%, rgba(19, 10, 9, 0.88) 85%);
+  }
+}
+@media (min-aspect-ratio: 158/100) {
+  .hero-bg {
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 68%, transparent 100%), linear-gradient(90deg, transparent, #000 5% 95%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 68%, transparent 100%), linear-gradient(90deg, transparent, #000 5% 95%, transparent);
+    mask-composite: intersect;
+  }
+}

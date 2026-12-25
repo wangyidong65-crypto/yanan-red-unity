@@ -22,6 +22,7 @@ function onScrollFrame() {
     document.documentElement.style.setProperty('--hero-ty', `${(-p * 65).toFixed(1)}px`);
     document.documentElement.style.setProperty('--hero-text-scale', (1 - p * 0.08).toFixed(3));
     document.documentElement.style.setProperty('--hero-opacity', Math.max(0, 1 - p * 1.45).toFixed(3));
+    document.documentElement.style.setProperty('--hero-bg-fade', Math.max(0, 1 - p * 1.15).toFixed(3));
   }
 
   // Active chapter dot
@@ -784,18 +785,20 @@ const pCtx = pCanvas.getContext('2d');
 const inputName = document.getElementById('input-name');
 const inputRegion = document.getElementById('input-region');
 const inputMotto = document.getElementById('input-motto');
+const mediaSource = path => window.localMedia?.[path.split('/').pop()] || path;
+const saveButton = document.getElementById('save-card');
 let cardTheme = 'lacquer';
 
 const cardLacquerImg = new Image();
-cardLacquerImg.src = './assets/card-lacquer.png';
+cardLacquerImg.src = mediaSource('./assets/card-lacquer.png');
 cardLacquerImg.onload = () => { if (cardTheme === 'lacquer') drawPostcard(); };
 
 const cardXuanImg = new Image();
-cardXuanImg.src = './assets/card-xuan.png';
+cardXuanImg.src = mediaSource('./assets/card-xuan.png');
 cardXuanImg.onload = () => { if (cardTheme === 'xuan') drawPostcard(); };
 
 const cardEmeraldImg = new Image();
-cardEmeraldImg.src = './assets/card-emerald.png';
+cardEmeraldImg.src = mediaSource('./assets/card-emerald.png');
 cardEmeraldImg.onload = () => { if (cardTheme === 'emerald') drawPostcard(); };
 
 document.querySelectorAll('.theme-pill').forEach(pill => {
@@ -918,7 +921,7 @@ function drawXuanCard(w, h, name, region, motto) {
   pCtx.fillText("题款共绘人", w - 54, 525);
   pCtx.fillStyle = "#221715";
   pCtx.font = "bold 32px 'Noto Serif SC', serif";
-  pCtx.fillText(name, w - 54, 572);
+  pCtx.fillText(name, w - 54, 572, 270);
 
   pCtx.fillStyle = "#68554E";
   pCtx.font = "12px 'Noto Sans SC', sans-serif";
@@ -972,7 +975,11 @@ function drawEmeraldCard(w, h, name, region, motto) {
 }
 
 function drawPostcard() {
-  const w = pCanvas.width, h = pCanvas.height;
+  const w = 540, h = 760;
+  pCtx.setTransform(2,0,0,2,0,0);
+  const image = {lacquer:cardLacquerImg,xuan:cardXuanImg,emerald:cardEmeraldImg}[cardTheme];
+  saveButton.disabled = !image.naturalWidth;
+  saveButton.textContent = image.naturalWidth ? '↓ 保存高清纪念卡 · PNG' : image.complete ? '底图加载失败，请刷新' : '正在载入底图…';
   const name = inputName.value.trim() || "延安薪火传人";
   const region = inputRegion.value;
   const motto = inputMotto.value;
@@ -987,102 +994,15 @@ function drawPostcard() {
   el.addEventListener('input', drawPostcard);
   el.addEventListener('change', drawPostcard);
 });
+[cardLacquerImg,cardXuanImg,cardEmeraldImg].forEach(img=>img.onerror=drawPostcard);
 drawPostcard();
-
-function renderUntaintedExportCanvas() {
-  const ec = document.createElement('canvas');
-  ec.width = 1080;
-  ec.height = 1520;
-  const ctx = ec.getContext('2d');
-  ctx.scale(2, 2);
-
-  const w = 540, h = 760, cx = w / 2;
-  const name = inputName.value.trim() || "延安薪火传人";
-  const region = inputRegion.value;
-  const motto = inputMotto.value;
-
-  const palette = {
-    lacquer: { bg1: "#1D0C0A", bg2: "#591311", bg3: "#140807", accent: "#F0D594", text: "#FFF7E6" },
-    xuan:    { bg1: "#FBF6EC", bg2: "#EFE4D0", bg3: "#E7D7BA", accent: "#9B1B18", text: "#221715" },
-    emerald: { bg1: "#0A1816", bg2: "#153832", bg3: "#081210", accent: "#E5C687", text: "#F4F7F4" }
-  }[cardTheme];
-
-  const grad = ctx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, palette.bg1);
-  grad.addColorStop(0.52, palette.bg2);
-  grad.addColorStop(1, palette.bg3);
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
-
-  ctx.strokeStyle = palette.accent;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(22, 22, w - 44, h - 44);
-  ctx.lineWidth = 0.8;
-  ctx.strokeRect(30, 30, w - 60, h - 60);
-
-  // Vector Pagoda & Concentric Astrolabe
-  [140, 112, 82].forEach((r, i) => {
-    ctx.beginPath();
-    ctx.arc(cx, 235, r, 0, Math.PI * 2);
-    ctx.strokeStyle = palette.accent;
-    ctx.globalAlpha = 0.28 + i * 0.22;
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-  });
-  ctx.globalAlpha = 1;
-
-  ctx.fillStyle = palette.accent;
-  ctx.beginPath(); ctx.moveTo(cx, 155); ctx.lineTo(cx + 8, 175); ctx.lineTo(cx - 8, 175); ctx.closePath(); ctx.fill();
-  ctx.fillRect(cx - 11, 179, 22, 9);
-  ctx.fillRect(cx - 15, 192, 30, 11);
-  ctx.fillRect(cx - 19, 207, 38, 12);
-  ctx.fillRect(cx - 23, 223, 46, 12);
-  ctx.fillRect(cx - 10, 239, 20, 24);
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = palette.accent;
-  ctx.font = "13px 'Noto Sans SC', sans-serif";
-  ctx.fillText("一 脉 延 安 红  ·  千 籽 同 心 圆", cx, 62);
-
-  ctx.fillStyle = palette.text;
-  ctx.font = "bold 27px 'Noto Serif SC', serif";
-  ctx.fillText("延安星火 · 同心共筑", cx, 438);
-  ctx.fillStyle = palette.accent;
-  ctx.font = "15px 'Noto Serif SC', serif";
-  ctx.fillText(region, cx, 474);
-
-  ctx.fillStyle = palette.text;
-  ctx.font = "bold 20px 'Noto Serif SC', serif";
-  ctx.fillText(`“${motto}”`, cx, 536);
-
-  ctx.fillStyle = palette.accent;
-  ctx.font = "13px 'Noto Sans SC', sans-serif";
-  ctx.fillText("数字纪念签 · 共绘人", cx, 592);
-  ctx.fillStyle = palette.text;
-  ctx.font = "bold 28px 'Noto Serif SC', serif";
-  ctx.fillText(name, cx, 630);
-
-  ctx.fillStyle = "#9B1B18";
-  ctx.fillRect(cx - 22, 668, 44, 44);
-  ctx.strokeStyle = palette.accent;
-  ctx.strokeRect(cx - 22, 668, 44, 44);
-  ctx.fillStyle = "#FFF7E6";
-  ctx.font = "bold 15px 'Noto Serif SC', serif";
-  ctx.textBaseline = "middle";
-  ctx.fillText("同心", cx, 690);
-
-  return ec;
-}
 
 function downloadCard() {
   const filename = `一脉延安红_千籽同心卡_${inputName.value.trim() || '纪念'}.png`;
-  let dataUrl = '';
-  try {
-    dataUrl = pCanvas.toDataURL('image/png');
-  } catch (err) {
-    // Fallback when opened via file:// where local images taint canvas
-    dataUrl = renderUntaintedExportCanvas().toDataURL('image/png');
-  }
+  if (saveButton.disabled) return;
+  let dataUrl;
+  try { dataUrl = pCanvas.toDataURL('image/png'); }
+  catch { saveButton.textContent = '无法导出，请刷新后重试'; return; }
   const link = document.createElement('a');
   link.download = filename;
   link.href = dataUrl;
@@ -1099,6 +1019,7 @@ function toggleModal(show) {
 // 7. Ambient BGM (<audio> Auto-Play + Gesture Unlock)
 // ==========================================
 let bgmPlaying = false;
+let activeVoiceCard = null;
 let userMutedBGM = false;
 
 function startBGM() {
@@ -1106,7 +1027,7 @@ function startBGM() {
   const audio = document.getElementById('bgm-audio');
   if (!audio || !btn || userMutedBGM) return Promise.resolve(false);
 
-  audio.volume = 0.85;
+  audio.volume = activeVoiceCard ? 0.08 : 0.48;
   return audio.play().then(() => {
     bgmPlaying = true;
     btn.classList.add('playing');
@@ -1140,7 +1061,7 @@ function tryAutoStartBGM() {
     const btn = document.getElementById('btn-bgm');
     if (btn && !userMutedBGM) btn.textContent = '♪ 雅乐：待唤醒';
     const unlock = (e) => {
-      if (e.target && e.target.closest && e.target.closest('#btn-bgm')) return;
+      if (e.target && e.target.closest && e.target.closest('#btn-bgm, .voice-card')) return;
       if (bgmPlaying || userMutedBGM) return;
       startBGM().then(started => {
         if (started) {
@@ -1165,49 +1086,52 @@ if (document.readyState === 'loading') {
 // ==========================================
 // 8. Voice Echoes Gallery (Click-to-Play + BGM Ducking)
 // ==========================================
-const voiceAudio = new Audio();
-let activeVoiceCard = null;
-
-function restoreBGMVolume() {
-  const bgm = document.getElementById('bgm-audio');
-  if (bgm && !bgm.paused) bgm.volume = 0.85;
-}
-
-function stopActiveVoice() {
+let voiceAudio = new Audio();
+const backgroundMusic = document.getElementById('bgm-audio');
+function stopVoice(label = '▶ 点击聆听') {
+  const card = activeVoiceCard;
+  activeVoiceCard = null;
   voiceAudio.pause();
-  voiceAudio.currentTime = 0;
-  if (activeVoiceCard) {
-    activeVoiceCard.classList.remove('is-playing');
-    const pill = activeVoiceCard.querySelector('.voice-play-pill');
-    if (pill) pill.textContent = '▶ 点击聆听';
-    activeVoiceCard = null;
+  voiceAudio = new Audio();
+  if (card) {
+    card.classList.remove('is-playing');
+    card.style.removeProperty('--played');
+    card.querySelector('.voice-play-pill').textContent = label;
   }
-  restoreBGMVolume();
+  backgroundMusic.volume = 0.48;
 }
-
 document.querySelectorAll('.voice-card').forEach(card => {
+  const pill = card.querySelector('.voice-play-pill');
+  pill.setAttribute('aria-live','polite');
   card.addEventListener('click', () => {
-    const src = card.dataset.src;
-    if (!src) return;
-
-    if (activeVoiceCard === card && !voiceAudio.paused) {
-      stopActiveVoice();
+    if (activeVoiceCard === card) {
+      if (voiceAudio.paused && voiceAudio.currentTime > 0) {
+        voiceAudio.play().catch(voiceAudio.onerror);
+      } else if (voiceAudio.currentTime > 0) {
+        voiceAudio.pause();
+        backgroundMusic.volume = 0.48;
+        card.classList.remove('is-playing');
+        pill.textContent = '▶ 继续朗读';
+      } else stopVoice();
       return;
     }
-
-    stopActiveVoice();
+    stopVoice();
     activeVoiceCard = card;
-    card.classList.add('is-playing');
-    const pill = card.querySelector('.voice-play-pill');
-    if (pill) pill.textContent = '❚❚ 正在朗读';
-
-    const bgm = document.getElementById('bgm-audio');
-    if (bgm && !bgm.paused) bgm.volume = 0.16;
-
-    voiceAudio.src = src;
-    voiceAudio.volume = 1.0;
-    voiceAudio.play().catch(() => stopActiveVoice());
+    const track = voiceAudio;
+    pill.textContent = '加载中…';
+    track.onplaying = () => {
+      if (track !== voiceAudio) return;
+      backgroundMusic.volume = 0.08;
+      card.classList.add('is-playing');
+      pill.textContent = 'Ⅱ 暂停朗读';
+    };
+    track.ontimeupdate = () => {
+      if (track === voiceAudio && track.duration)
+        card.style.setProperty('--played', (100*track.currentTime/track.duration)+'%');
+    };
+    track.onended = () => { if (track === voiceAudio) stopVoice(); };
+    track.onerror = () => { if (track === voiceAudio) stopVoice('播放失败 · 重试'); };
+    track.src = mediaSource(card.dataset.src);
+    track.play().catch(track.onerror);
   });
 });
-
-voiceAudio.addEventListener('ended', stopActiveVoice);
